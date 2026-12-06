@@ -2,11 +2,11 @@
   "private": true,
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "jsdom": "catalog:",
-    "oxfmt": "^0.76.0",
-    "oxlint": "^1.91.0",
-    "oxlint-tsgolint": "^7.0.2005",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
@@ -20,5 +20,5 @@
     "release": "pnpm build:all && changeset publish",
     "test": "vitest --run"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.26.0"
 }
