@@ -1,6 +1,6 @@
 {
   "name": "d3tooltip",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "A highly configurable tooltip for d3",
   "keywords": [
     "d3",
@@ -31,12 +31,12 @@
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",
-    "d3": "^7.9.0",
+    "d3": "^7.9.2",
     "rimraf": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
     "@types/d3": "^7.4.3",
-    "d3": "^7.9.0"
+    "d3": "^7.9.2"
   }
 }
