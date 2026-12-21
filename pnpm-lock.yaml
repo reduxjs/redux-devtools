@@ -1013,8 +1013,8 @@ importers:
         specifier: ^7.8.6
         version: 7.8.6
       socketcluster-server:
-        specifier: ^20.0.1
-        version: 20.0.1
+        specifier: ^21.2.1
+        version: 21.2.1
       sqlite3:
         specifier: ^6.0.1
         version: 6.0.1
@@ -2292,6 +2292,7 @@ packages:
   '@apollo/server@5.5.1':
     resolution: {integrity: sha512-Rn3g5TJQsMSUY23CWZTghWdBWyjX7dP1eaEBPkvmM2RHi82cDcpgTIkSCbGvtTUEGjwopLv1AAooU/n7iIZ20A==}
     engines: {node: '>=20'}
+    deprecated: Apollo Server v5 is deprecated and will be end-of-life on June 10, 2027. See https://www.apollographql.com/docs/apollo-server/previous-versions for details.
     peerDependencies:
       graphql: ^16.11.0
 
@@ -6530,6 +6531,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.3:
     resolution: {integrity: sha512-A1vjIwC3qpdCso45Iw127gnp7sPhqgY8lUQhDrArIs+GbmfaaVPFuoyy7WyLT9EPZCRZ7j7aLdwUhQmHWesEow==}
@@ -8133,8 +8135,8 @@ packages:
   socketcluster-client@20.0.2:
     resolution: {integrity: sha512-G4wv4wzXjytu+er6bOflr/ar3gYIBCD9aBYIB+BVHeQ2bm7tjkrq2I6WzZJfJuaNYjAuipJKKYQw+5jwzdbpig==}
 
-  socketcluster-server@20.0.1:
-    resolution: {integrity: sha512-u9Oh8kcGPuNpwuUpM3u3JY1ULBOpmSLR4r+M0tPac5ppSx5hzYLQvudJKMQsqp4pw3v/pgKnI6acx6E/YEeq0Q==}
+  socketcluster-server@21.2.1:
+    resolution: {integrity: sha512-d9BvzHJ58dZ3VjIlIEu/D9Ym20MIFNCwWkjo3UKb3LtWPF5ddI+PF7Hp1+a1aQlFoP5GUP4SgAsBav9WdPl1ug==}
 
   source-map-js@1.2.2:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
@@ -8350,6 +8352,7 @@ packages:
 
   tldts-core@7.4.20:
     resolution: {integrity: sha512-C630TWXZCZmLq0F2bW4QqwnaaxCQ/svpAqvJwnC4JvgEM5ohhBnGsEzTLSOXcN+xjz+kEaHS5uoWIw2klnqd0A==}
+    deprecated: Partial release, see https://github.com/remusao/tldts/issues/2735. Use >=7.4.22.
 
   tldts@7.4.19:
     resolution: {integrity: sha512-48dH6aSpQnpbzDUc4vIQZ1VjB8tkK+e8c1yx05/SZK+rkssgjEOlxDd/yU8/a4vGYQ9vRgJr9dwMq9TJ0b3X2Q==}
@@ -8770,14 +8773,11 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  writable-consumable-stream@4.3.1:
-    resolution: {integrity: sha512-fsbMm9OzVj3kMD6RREe3HV97pLhr5TEEv9RuYq5+3f+Y5WM1+y6i0jvC/NUwPS04owohiQG5EzNKlxhBR/1rCg==}
-
   writable-consumable-stream@5.0.1:
     resolution: {integrity: sha512-LgpAGXItl5s0fl7q/cIfvZ5QrqJyKj7KP0w1Fa+lI5o8sxSCLOR4Y1I/AWGYGpz3b3TzUU7yGiqke0Tti7Gf4w==}
 
-  ws@8.22.1:
-    resolution: {integrity: sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -14766,7 +14766,7 @@ snapshots:
       devtools-protocol: 0.0.1704951
       typed-query-selector: 2.12.3
       webdriver-bidi-protocol: 1.0.1
-      ws: 8.22.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
@@ -15276,12 +15276,12 @@ snapshots:
       stream-demux: 10.2.1
       uuid: 14.0.3
       vinyl-buffer: 1.0.1
-      ws: 8.22.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  socketcluster-server@20.0.1:
+  socketcluster-server@21.2.1:
     dependencies:
       ag-auth: 2.1.1
       ag-request: 1.1.0
@@ -15292,8 +15292,8 @@ snapshots:
       sc-errors: 3.0.0
       sc-formatter: 4.0.0
       stream-demux: 10.2.1
-      writable-consumable-stream: 4.3.1
-      ws: 8.22.1
+      writable-consumable-stream: 5.0.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -15342,7 +15342,7 @@ snapshots:
       recast: 0.23.21
       semver: 7.8.6
       use-sync-external-store: 1.7.0(react@19.3.1)
-      ws: 8.22.1
+      ws: 8.23.4
     optionalDependencies:
       '@types/react': 19.3.0
       prettier: 2.8.8
@@ -15787,7 +15787,7 @@ snapshots:
       schema-utils: 4.8.2(webpack@5.112.2)
     optionalDependencies:
       webpack: 5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.32)(webpack-cli@7.3.1)
-      ws: 8.22.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -15817,7 +15817,7 @@ snapshots:
       serve-index: 1.9.2(supports-color@8.1.1)
       tinyglobby: 0.2.17
       webpack-dev-middleware: 8.6.0(webpack@5.112.2)
-      ws: 8.22.1
+      ws: 8.23.4
     optionalDependencies:
       webpack: 5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.32)(webpack-cli@7.3.1)
       webpack-cli: 7.3.1(js-yaml@4.3.2)(json5@2.2.3)(webpack-dev-server@6.1.0)(webpack@5.112.2)
@@ -15929,15 +15929,11 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  writable-consumable-stream@4.3.1:
-    dependencies:
-      consumable-stream: 3.0.0
-
   writable-consumable-stream@5.0.1:
     dependencies:
       consumable-stream: 3.0.0
 
-  ws@8.22.1: {}
+  ws@8.23.4: {}
 
   wsl-utils@0.1.0:
     dependencies:
