@@ -8,17 +8,6 @@ if (
   (isElectron && location.pathname === '/background.bundle.js') ||
   isFirefox
 ) {
-  (chrome.runtime as any).onConnectExternal = {
-    addListener() {
-      // do nothing.
-    },
-  };
-  (chrome.runtime as any).onMessageExternal = {
-    addListener() {
-      // do nothing.
-    },
-  };
-
   if (isElectron) {
     (chrome.notifications as any) = {
       onClicked: {

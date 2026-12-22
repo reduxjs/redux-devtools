@@ -32,12 +32,6 @@ let bg:
   | undefined;
 const knownInstanceIds = new Set<number>();
 
-declare global {
-  interface Window {
-    devToolsExtensionID?: string;
-  }
-}
-
 interface StartAction {
   readonly type: 'START';
   readonly state: undefined;
@@ -147,11 +141,7 @@ function sendOptionsToPage() {
 }
 
 function connectPort() {
-  const name = 'tab';
-  if (window.devToolsExtensionID) {
-    return chrome.runtime.connect(window.devToolsExtensionID, { name });
-  }
-  return chrome.runtime.connect({ name });
+  return chrome.runtime.connect({ name: 'tab' });
 }
 
 function getBackground() {

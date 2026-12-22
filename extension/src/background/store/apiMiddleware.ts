@@ -35,6 +35,7 @@ import type {
 import type { Position } from '../../pageScript/api/openWindow.js';
 import type { BackgroundState } from './backgroundReducer.js';
 import { store } from '../index.js';
+import { isAllowedFromSender } from '../senderPolicy.js';
 import {
   exceedsChromeMsgSize,
   isMessageSizeError,
@@ -417,6 +418,10 @@ function messaging<S, A extends Action<string>>(
   request: BackgroundStoreMessage<S, A>,
   sender: chrome.runtime.MessageSender,
 ) {
+  if (!isAllowedFromSender(request.type, sender, chrome.runtime.id)) {
+    console.warn(`Ignored ${request.type} message from a web page`);
+    return;
+  }
   let tabId = getId(sender);
   console.log(`Message from tab ${tabId}: ${request.type ?? request.split}`);
   if (!tabId) return;
@@ -612,9 +617,7 @@ function onConnect<S, A extends Action<string>>(port: chrome.runtime.Port) {
 }
 
 chrome.runtime.onConnect.addListener(onConnect);
-chrome.runtime.onConnectExternal.addListener(onConnect);
 chrome.runtime.onMessage.addListener(messaging);
-chrome.runtime.onMessageExternal.addListener(messaging);
 
 chrome.notifications.onClicked.addListener((id) => {
   void chrome.notifications.clear(id);

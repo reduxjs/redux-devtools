@@ -1,5 +1,14 @@
 # remotedev-redux-devtools-extension
 
+## 3.2.13
+
+### Patch Changes
+
+- 7defcac: Stop accepting connections and messages from other extensions, and stop web pages from changing options in other tabs.
+
+  - The Chrome and Edge manifests no longer declare `externally_connectable`, and the background script no longer listens on `onConnectExternal` or `onMessageExternal`.
+  - The background script now ignores `OPTIONS` and `OPEN_OPTIONS` messages unless they come from the extension's own pages.
+
 ## 3.2.12
 
 ### Patch Changes

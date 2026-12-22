@@ -51,9 +51,6 @@
     }
   ],
   "devtools_page": "devtools.html",
-  "externally_connectable": {
-    "ids": ["*"]
-  },
   "permissions": ["notifications", "contextMenus", "storage"],
   "host_permissions": ["file:///*", "http://*/*", "https://*/*"],
   "content_security_policy": {
