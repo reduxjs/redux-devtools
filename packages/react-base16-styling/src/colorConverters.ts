@@ -8,7 +8,7 @@ export function yuv2rgb(yuv: Color): Color {
 
   r = y * 1 + u * 0 + v * 1.13983;
   g = y * 1 + u * -0.39465 + v * -0.5806;
-  b = y * 1 + u * 2.02311 + v * 0;
+  b = y * 1 + u * 2.03211 + v * 0;
 
   r = Math.min(Math.max(0, r), 1);
   g = Math.min(Math.max(0, g), 1);

@@ -42,7 +42,7 @@ const invertedBase16Theme = {
   base08: '#FF4D4D',
   base09: '#CB6500',
   base0A: '#545400',
-  base0B: '#A2A20A',
+  base0B: '#A2A209',
   base0C: '#0FA8A8',
   base0D: '#32CB32',
   base0E: '#6868CE',
