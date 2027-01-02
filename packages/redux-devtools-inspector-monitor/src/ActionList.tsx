@@ -1,11 +1,11 @@
-import React, { ReactNode, useCallback, useLayoutEffect, useRef } from 'react';
-import { Action } from 'redux';
-import { PerformAction } from '@redux-devtools/core';
-import { StylingFunction } from 'react-base16-styling';
+import type { ReactNode } from 'react';
+import React, { useCallback, useLayoutEffect, useRef } from 'react';
+import type { Action } from 'redux';
+import type { PerformAction } from '@redux-devtools/core';
+import type { DragEndEvent } from '@dnd-kit/core';
 import {
   closestCenter,
   DndContext,
-  DragEndEvent,
   KeyboardSensor,
   PointerSensor,
   useSensor,
@@ -19,8 +19,9 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import ActionListRow from './ActionListRow';
-import ActionListHeader from './ActionListHeader';
+import type { JSX } from '@emotion/react/jsx-runtime';
+import ActionListRow from './ActionListRow.js';
+import ActionListHeader from './ActionListHeader.js';
 
 function getTimestamps<A extends Action<string>>(
   actions: { [actionId: number]: PerformAction<A> },
@@ -51,7 +52,6 @@ interface Props<A extends Action<string>> {
   draggableActions: boolean;
   hideMainButtons: boolean | undefined;
   hideActionButtons: boolean | undefined;
-  styling: StylingFunction;
   onSearch: (value: string) => void;
   onSelect: (e: React.MouseEvent<HTMLDivElement>, actionId: number) => void;
   onToggleAction: (actionId: number) => void;
@@ -64,7 +64,6 @@ interface Props<A extends Action<string>> {
 }
 
 export default function ActionList<A extends Action<string>>({
-  styling,
   actions,
   actionIds,
   isWideLayout,
@@ -83,9 +82,9 @@ export default function ActionList<A extends Action<string>>({
   onJumpToState,
   lastActionId,
   onReorderAction,
-}: Props<A>) {
+}: Props<A>): JSX.Element {
   const nodeRef = useRef<HTMLDivElement | null>(null);
-  const prevLastActionId = useRef<number | undefined>();
+  const prevLastActionId = useRef<number | undefined>(undefined);
 
   useLayoutEffect(() => {
     if (nodeRef.current && prevLastActionId.current !== lastActionId) {
@@ -138,11 +137,10 @@ export default function ActionList<A extends Action<string>>({
 
   const lowerSearchValue = searchValue && searchValue.toLowerCase();
   const filteredActionIds = searchValue
-    ? actionIds.filter(
-        (id) =>
-          actions[id].action.type
-            .toLowerCase()
-            .indexOf(lowerSearchValue as string) !== -1,
+    ? actionIds.filter((id) =>
+        actions[id].action.type
+          .toLowerCase()
+          .includes(lowerSearchValue as string),
       )
     : actionIds;
 
@@ -150,13 +148,29 @@ export default function ActionList<A extends Action<string>>({
     <div
       key="actionList"
       data-testid="actionList"
-      {...styling(
-        ['actionList', isWideLayout && 'actionListWide'],
-        isWideLayout,
-      )}
+      css={[
+        (theme) => ({
+          flexBasis: '40%',
+          flexShrink: 0,
+          overflowX: 'hidden',
+          overflowY: 'auto',
+          borderBottomWidth: '3px',
+          borderBottomStyle: 'double',
+          display: 'flex',
+          flexDirection: 'column',
+
+          backgroundColor: theme.BACKGROUND_COLOR,
+          borderColor: theme.LIST_BORDER_COLOR,
+        }),
+        isWideLayout && {
+          flexBasis: '40%',
+          borderBottom: 'none',
+          borderRightWidth: '3px',
+          borderRightStyle: 'double',
+        },
+      ]}
     >
       <ActionListHeader
-        styling={styling}
         onSearch={onSearch}
         onCommit={onCommit}
         onSweep={onSweep}
@@ -167,7 +181,7 @@ export default function ActionList<A extends Action<string>>({
       />
       <div
         data-testid="actionListRows"
-        {...styling('actionListRows')}
+        css={{ overflow: 'auto' }}
         ref={setNodeRef}
       >
         <DndContext
@@ -183,7 +197,6 @@ export default function ActionList<A extends Action<string>>({
             {filteredActionIds.map((actionId) => (
               <SortableItem key={actionId} actionId={actionId}>
                 <ActionListRow
-                  styling={styling}
                   actionId={actionId}
                   isInitAction={!actionId}
                   isSelected={
@@ -205,7 +218,7 @@ export default function ActionList<A extends Action<string>>({
                   onJumpClick={() => onJumpToState(actionId)}
                   onCommitClick={() => onCommit()}
                   hideActionButtons={hideActionButtons}
-                  isSkipped={skippedActionIds.indexOf(actionId) !== -1}
+                  isSkipped={skippedActionIds.includes(actionId)}
                 />
               </SortableItem>
             ))}

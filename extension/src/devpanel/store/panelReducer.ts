@@ -1,45 +1,32 @@
-import { combineReducers, Reducer } from 'redux';
+import type { Reducer } from 'redux';
+import { combineReducers } from 'redux';
+import type { StoreAction, StoreState } from '@redux-devtools/app';
 import {
   connection,
-  ConnectionState,
   instances,
-  InstancesState,
   monitor,
-  MonitorState,
   notification,
-  NotificationState,
   reports,
-  ReportsState,
   section,
-  SectionState,
-  StateTreeSettings,
+  socket,
   stateTreeSettings,
-  StoreAction,
   theme,
-  ThemeState,
 } from '@redux-devtools/app';
 
-export interface StoreStateWithoutSocket {
-  readonly section: SectionState;
-  readonly theme: ThemeState;
-  readonly connection: ConnectionState;
-  readonly monitor: MonitorState;
-  readonly instances: InstancesState;
-  readonly reports: ReportsState;
-  readonly notification: NotificationState;
-  readonly stateTreeSettings: StateTreeSettings;
-}
-
-const rootReducer: Reducer<StoreStateWithoutSocket, StoreAction> =
-  combineReducers<StoreStateWithoutSocket>({
-    instances,
-    monitor,
-    reports,
-    notification,
-    section,
-    theme,
-    connection,
-    stateTreeSettings,
-  });
+const rootReducer: Reducer<
+  StoreState,
+  StoreAction,
+  Partial<StoreState>
+> = combineReducers({
+  instances,
+  monitor,
+  reports,
+  notification,
+  section,
+  socket,
+  theme,
+  connection,
+  stateTreeSettings,
+}) as any;
 
 export default rootReducer;

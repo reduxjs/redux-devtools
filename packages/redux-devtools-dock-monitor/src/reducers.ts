@@ -1,14 +1,14 @@
 import { Children } from 'react';
-import { Action } from 'redux';
+import type { Action } from 'redux';
+import type { DockMonitorAction } from './actions.js';
 import {
   CHANGE_MONITOR,
   CHANGE_POSITION,
   CHANGE_SIZE,
-  DockMonitorAction,
   TOGGLE_VISIBILITY,
-} from './actions';
-import { POSITIONS } from './constants';
-import { DockMonitorProps } from './DockMonitor';
+} from './actions.js';
+import { POSITIONS } from './constants.js';
+import type { DockMonitorProps } from './DockMonitor.js';
 
 export interface DockMonitorState {
   position: 'left' | 'top' | 'right' | 'bottom';
@@ -75,7 +75,6 @@ export default function reducer<S, A extends Action<string>>(
   if (!state.childMonitorStates) {
     Children.forEach(props.children, (child, index) => {
       if (typeof child.type.update !== 'function') {
-        // eslint-disable-next-line no-console
         console.error(
           `Child of <DockMonitor> with the index ${index} ` +
             `(${

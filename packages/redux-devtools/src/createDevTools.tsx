@@ -1,14 +1,14 @@
 import React, { Children, Component } from 'react';
-import PropTypes from 'prop-types';
 import { connect, Provider, ReactReduxContext } from 'react-redux';
-import {
-  instrument,
+import type {
   EnhancedStore,
   LiftedState,
   LiftedStore,
   Options,
+  InstrumentExt,
 } from '@redux-devtools/instrument';
-import { Action } from 'redux';
+import { instrument } from '@redux-devtools/instrument';
+import type { Action, StoreEnhancer } from 'redux';
 
 function logError(type: string) {
   if (type === 'NoStore') {
@@ -26,12 +26,7 @@ function logError(type: string) {
   }
 }
 
-export interface Props<
-  S,
-  A extends Action<string>,
-  MonitorState,
-  MonitorAction extends Action<string>,
-> {
+export interface Props<S, A extends Action<string>, MonitorState> {
   store?: EnhancedStore<S, A, MonitorState>;
 }
 
@@ -52,13 +47,35 @@ export type Monitor<
   }
 >;
 
+export interface DevToolsInstance<
+  S,
+  A extends Action<string>,
+  MonitorState,
+> extends Component<Props<S, A, MonitorState>> {
+  liftedStore?: LiftedStore<S, A, MonitorState>;
+}
+
+export interface DevToolsClass<
+  S,
+  A extends Action<string>,
+  MonitorState,
+  MonitorAction extends Action<string>,
+> {
+  new (props: Props<S, A, MonitorState>): DevToolsInstance<S, A, MonitorState>;
+  instrument: (
+    options?: Options<S, A, MonitorState, MonitorAction>,
+  ) => StoreEnhancer<InstrumentExt<any, any, MonitorState>>;
+}
+
 export default function createDevTools<
   S,
   A extends Action<string>,
   MonitorProps extends LiftedState<S, A, MonitorState>,
   MonitorState,
   MonitorAction extends Action<string>,
->(children: Monitor<S, A, MonitorProps, MonitorState, MonitorAction>) {
+>(
+  children: Monitor<S, A, MonitorProps, MonitorState, MonitorAction>,
+): DevToolsClass<S, A, MonitorState, MonitorAction> {
   const monitorElement = Children.only(children);
   const monitorProps = monitorElement.props;
   const Monitor = monitorElement.type;
@@ -66,17 +83,7 @@ export default function createDevTools<
     (state: LiftedState<S, A, MonitorState>) => state,
   )(Monitor as React.ComponentType<any>);
 
-  return class DevTools extends Component<
-    Props<S, A, MonitorState, MonitorAction>
-  > {
-    static contextTypes = {
-      store: PropTypes.object,
-    };
-
-    static propTypes = {
-      store: PropTypes.object,
-    };
-
+  return class DevTools extends Component<Props<S, A, MonitorState>> {
     liftedStore?: LiftedStore<S, A, MonitorState>;
 
     static instrument = (
@@ -87,29 +94,22 @@ export default function createDevTools<
         options,
       );
 
-    constructor(
-      props: Props<S, A, MonitorState, MonitorAction>,
-      context?: { store?: EnhancedStore<S, A, MonitorState> },
-    ) {
-      super(props, context);
+    constructor(props: Props<S, A, MonitorState>) {
+      super(props);
 
-      if (ReactReduxContext) {
+      if (ReactReduxContext as typeof ReactReduxContext | undefined) {
         if (this.props.store && !this.props.store.liftedStore) {
           logError('NoLiftedStore');
         }
         return;
       }
 
-      if (!props.store && !context?.store) {
+      if (!props.store) {
         logError('NoStore');
         return;
       }
 
-      if (context?.store) {
-        this.liftedStore = context.store.liftedStore;
-      } else {
-        this.liftedStore = props.store!.liftedStore;
-      }
+      this.liftedStore = props.store.liftedStore;
 
       if (!this.liftedStore) {
         logError('NoLiftedStore');

@@ -5,14 +5,15 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, { Component, ReactElement } from 'react';
-import StackFrame from './StackFrame';
-import Collapsible from '../components/Collapsible';
-import { isInternalFile } from '../utils/isInternalFile';
-import { isBultinErrorName } from '../utils/isBultinErrorName';
+import type { ReactElement } from 'react';
+import React, { Component } from 'react';
+import StackFrame from './StackFrame.js';
+import Collapsible from '../components/Collapsible.js';
+import { isInternalFile } from '../utils/isInternalFile.js';
+import { isBultinErrorName } from '../utils/isBultinErrorName.js';
 
-import type { StackFrame as StackFrameType } from '../utils/stack-frame';
-import type { ErrorLocation } from '../utils/parseCompileError';
+import type { StackFrame as StackFrameType } from '../utils/stack-frame.js';
+import type { ErrorLocation } from '../utils/parseCompileError.js';
 
 const traceStyle = {
   fontSize: '1em',

@@ -1,11 +1,12 @@
-import React, { CSSProperties, useRef } from 'react';
+import type { CSSProperties } from 'react';
+import React, { useRef } from 'react';
 import { connect } from 'react-redux';
 import { Button, Toolbar, Spacer } from '@redux-devtools/ui';
 import pkg from '@redux-devtools/inspector-monitor-test-tab/package.json';
 import { useLocation } from 'react-router-dom';
 import getOptions from './getOptions';
-import { DemoAppState } from './reducers';
-import {
+import type { DemoAppState } from './reducers';
+import type {
   AddFunctionAction,
   AddHugeObjectAction,
   AddImmutableMapAction,
@@ -48,8 +49,10 @@ const styles: {
 
 const ROOT = '/'; // process.env.NODE_ENV === 'production' ? '/' : '/';
 
-interface Props
-  extends Omit<DemoAppState, 'addFunction' | 'addSymbol' | 'shuffleArray'> {
+interface Props extends Omit<
+  DemoAppState,
+  'addFunction' | 'addSymbol' | 'shuffleArray'
+> {
   toggleTimeoutUpdate: (timeoutUpdateEnabled: boolean) => void;
   timeoutUpdate: () => void;
   increment: () => void;
@@ -70,7 +73,7 @@ interface Props
 }
 
 function DemoApp(props: Props) {
-  const timeout = useRef<number | undefined>();
+  const timeout = useRef<number | undefined>(undefined);
   const location = useLocation();
 
   const options = getOptions(location);

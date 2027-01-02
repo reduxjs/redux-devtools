@@ -1,6 +1,8 @@
-import { Action, AnyAction, isAllOf, isPlainObject } from '@reduxjs/toolkit';
+import type { Action, AnyAction } from '@reduxjs/toolkit';
+import { isAllOf, isPlainObject } from '@reduxjs/toolkit';
+import type { QueryCacheKey } from '@reduxjs/toolkit/query';
 import { QueryStatus } from '@reduxjs/toolkit/query';
-import {
+import type {
   QueryInfo,
   RtkQueryMonitorState,
   RtkQueryApiState,
@@ -11,7 +13,8 @@ import {
   MutationInfo,
   ApiStats,
   QueryTally,
-  RtkQueryProvided,
+  RtkQueryProvidedTagsState,
+  RtkQuery262ProvidedState,
   ApiTimings,
   QueryTimings,
   SelectorsSource,
@@ -19,12 +22,14 @@ import {
   RtkResourceInfo,
   RtkRequest,
   RtkRequestTiming,
-} from '../types';
-import { missingTagId } from '../monitor-config';
-import { Comparator, compareJSONPrimitive } from './comparators';
-import { emptyArray } from './object';
-import { formatMs } from './formatters';
-import * as statistics from './statistics';
+} from '../types.js';
+import { isRtkQuery262Provided } from '../types.js';
+import { missingTagId } from '../monitor-config.js';
+import type { Comparator } from './comparators.js';
+import { compareJSONPrimitive } from './comparators.js';
+import { emptyArray } from './object.js';
+import { formatMs } from './formatters.js';
+import * as statistics from './statistics.js';
 
 const rtkqueryApiStateKeys: ReadonlyArray<keyof RtkQueryApiState> = [
   'queries',
@@ -293,7 +298,7 @@ function computeRtkQueryRequests(
     const [queryCacheKey, queryCache] = queryCacheEntries[i];
     const requestId: string =
       type === 'queries'
-        ? (queryCache as (typeof api)['queries'][string])?.requestId ?? ''
+        ? ((queryCache as (typeof api)['queries'][string])?.requestId ?? '')
         : queryCacheKey;
     if (
       queryCache &&
@@ -529,13 +534,25 @@ export function getProvidedOf(
 
 export function getQueryTagsOf(
   resInfo: RtkResourceInfo | null,
-  provided: RtkQueryProvided | null,
+  provided: RtkQueryProvidedTagsState | RtkQuery262ProvidedState | null,
 ): RtkQueryTag[] {
   if (!resInfo || resInfo.type === 'mutation' || !provided) {
     return emptyArray;
   }
 
-  const tagTypes = Object.keys(provided);
+  // Handle `api.provided` schema change with RTK Query tag handling.
+  // Originally, `api.provided` was a `Record<string, Record<string, string[]>>`,
+  // directly containing the tag names.
+  // With https://github.com/reduxjs/redux-toolkit/pull/4910 , that changes to
+  // change the top level to be `{tags, keys}`, with `tags` containing the tag names.
+  // Handle the newer structure by extracting the right field if it exists.
+  const actualProvided: RtkQueryProvidedTagsState = isRtkQuery262Provided(
+    provided,
+  )
+    ? provided.tags
+    : provided;
+
+  const tagTypes = Object.keys(actualProvided);
 
   if (tagTypes.length < 1) {
     return emptyArray;
@@ -543,10 +560,10 @@ export function getQueryTagsOf(
 
   const output: RtkQueryTag[] = [];
 
-  for (const [type, tagIds] of Object.entries(provided)) {
+  for (const [type, tagIds] of Object.entries(actualProvided)) {
     if (tagIds) {
       for (const [id, queryKeys] of Object.entries(tagIds)) {
-        if ((queryKeys as unknown[]).includes(resInfo.queryKey)) {
+        if (queryKeys.includes(resInfo.queryKey as QueryCacheKey)) {
           const tag: RtkQueryTag = { type };
 
           if (id !== missingTagId) {

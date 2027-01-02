@@ -1,11 +1,31 @@
 # Change Log
 
+## 3.0.1
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+- Updated dependencies [7a02f8d]
+  - d3tooltip@4.0.1
+  - map2tree@4.0.1
+
+## 3.0.0
+
+### Major Changes
+
+- 191d419: Convert d3 packages to ESM
+
+### Patch Changes
+
+- Updated dependencies [191d419]
+  - d3tooltip@4.0.0
+  - map2tree@4.0.0
+
 ## 2.0.0
 
 ### Major Changes
 
 - b323f77d: Upgrade D3
-
   - Remove UMD build.
   - Split `style` option into `chartStyles`, `nodeStyleOptions`, `textStyleOptions`, and `linkStyles`.
   - The shape of the argument passed to the `onClickText` option has been updated.

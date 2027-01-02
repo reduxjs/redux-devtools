@@ -1,16 +1,15 @@
-import React, { FunctionComponent } from 'react';
-import PropTypes from 'prop-types';
+import type { FunctionComponent } from 'react';
+import React from 'react';
 import { JSONTree } from 'react-json-tree';
-import { Action } from 'redux';
-import getItemString from './getItemString';
-import getJsonTreeTheme from './getJsonTreeTheme';
-import { TabComponentProps } from '../ActionPreview';
+import type { Action } from 'redux';
+import getItemString from './getItemString.js';
+import getJsonTreeTheme from './getJsonTreeTheme.js';
+import type { TabComponentProps } from '../ActionPreview.js';
 
 const ActionTab: FunctionComponent<
   TabComponentProps<unknown, Action<string>>
 > = ({
   action,
-  styling,
   base16Theme,
   invertTheme,
   labelRenderer,
@@ -22,21 +21,11 @@ const ActionTab: FunctionComponent<
     theme={getJsonTreeTheme(base16Theme)}
     data={action}
     getItemString={(type, data) =>
-      getItemString(styling, type, data, dataTypeKey, isWideLayout)
+      getItemString(type, data, dataTypeKey, isWideLayout)
     }
     invertTheme={invertTheme}
     hideRoot
   />
 );
-
-ActionTab.propTypes = {
-  action: PropTypes.any.isRequired,
-  styling: PropTypes.func.isRequired,
-  base16Theme: PropTypes.any.isRequired,
-  invertTheme: PropTypes.bool.isRequired,
-  labelRenderer: PropTypes.func.isRequired,
-  dataTypeKey: PropTypes.string,
-  isWideLayout: PropTypes.bool.isRequired,
-};
 
 export default ActionTab;

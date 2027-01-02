@@ -1,5 +1,61 @@
 # Change Log
 
+## 5.0.1
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+- Updated dependencies [7a02f8d]
+  - react-dock@0.8.1
+
+## 5.0.0
+
+### Major Changes
+
+- 12849a4: Convert monitors to ESM
+
+### Patch Changes
+
+- Updated dependencies [804d6bd]
+  - @redux-devtools/core@5.0.0
+
+## 4.1.1
+
+### Patch Changes
+
+- Updated dependencies [91f21b2]
+  - @redux-devtools/core@4.1.1
+
+## 4.1.0
+
+### Minor Changes
+
+- 6830118: Add React 19 to peer deps
+
+### Patch Changes
+
+- Updated dependencies [6830118]
+  - react-dock@0.8.0
+  - @redux-devtools/core@4.1.0
+
+## 4.0.1
+
+### Patch Changes
+
+- Updated dependencies [bbb1a40]
+  - react-dock@0.7.0
+
+## 4.0.0
+
+### Major Changes
+
+- 5cfe3e5: Update min required React version to 16.8.4
+
+### Patch Changes
+
+- Updated dependencies [decc035]
+  - @redux-devtools/core@4.0.0
+
 ## 3.1.0
 
 ### Minor Changes

@@ -1,5 +1,76 @@
 # Change Log
 
+## 6.0.1
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+- Updated dependencies [7a02f8d]
+  - @redux-devtools/app@8.0.1
+
+## 6.0.0
+
+### Major Changes
+
+- 1702060: Requires Node.js 22
+
+## 5.0.0
+
+### Major Changes
+
+- 56de415: Require Node.js 20
+
+### Patch Changes
+
+- Updated dependencies [6481386]
+  - @redux-devtools/app@8.0.0
+
+## 4.0.4
+
+### Patch Changes
+
+- Updated dependencies [6163276]
+  - @redux-devtools/app@7.0.0
+
+## 4.0.3
+
+### Patch Changes
+
+- @redux-devtools/app@6.2.2
+
+## 4.0.2
+
+### Patch Changes
+
+- @redux-devtools/app@6.2.1
+
+## 4.0.1
+
+### Patch Changes
+
+- Updated dependencies [6830118]
+  - @redux-devtools/app@6.2.0
+
+## 4.0.0
+
+### Major Changes
+
+- 4dd0dd2: Require Node.js 18
+
+## 3.0.4
+
+### Patch Changes
+
+- Updated dependencies [5cfe3e5]
+  - @redux-devtools/app@6.0.0
+
+## 3.0.3
+
+### Patch Changes
+
+- Updated dependencies [158ba2c]
+  - @redux-devtools/app@5.0.0
+
 ## 3.0.2
 
 ### Patch Changes

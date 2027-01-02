@@ -1,19 +1,23 @@
-import { Action, createSelector, Selector } from '@reduxjs/toolkit';
-import { RtkQueryInspectorProps } from './containers/RtkQueryInspector';
-import {
+import type { Action, Selector } from '@reduxjs/toolkit';
+import { createSelector } from '@reduxjs/toolkit';
+import type { RtkQueryInspectorProps } from './containers/RtkQueryInspector.js';
+import type {
   ApiStats,
   QueryInfo,
   RtkQueryApiState,
   RtkQueryTag,
   SelectorsSource,
-  RtkQueryProvided,
-  QueryPreviewTabs,
+  RtkQueryProvidedTagsState,
   RtkResourceInfo,
-} from './types';
-import { Comparator, queryComparators } from './utils/comparators';
-import { FilterList, queryListFilters } from './utils/filters';
-import { emptyRecord } from './utils/object';
-import { escapeRegExpSpecialCharacter } from './utils/regexp';
+  RtkQuery262ProvidedState,
+} from './types.js';
+import { QueryPreviewTabs } from './types.js';
+import type { Comparator } from './utils/comparators.js';
+import { queryComparators } from './utils/comparators.js';
+import type { FilterList } from './utils/filters.js';
+import { queryListFilters } from './utils/filters.js';
+import { emptyRecord } from './utils/object.js';
+import { escapeRegExpSpecialCharacter } from './utils/regexp.js';
 import {
   getApiStatesOf,
   extractAllApiQueries,
@@ -22,7 +26,7 @@ import {
   generateApiStatsOfCurrentQuery,
   getActionsOfCurrentQuery,
   extractAllApiMutations,
-} from './utils/rtk-query';
+} from './utils/rtk-query.js';
 
 type InspectorSelector<S, Output> = Selector<SelectorsSource<S>, Output>;
 
@@ -216,7 +220,7 @@ export function createInspectorSelectors<S>(): InspectorSelectors<S> {
 
   const selectProvidedOfCurrentQuery: InspectorSelector<
     S,
-    null | RtkQueryProvided
+    null | RtkQueryProvidedTagsState | RtkQuery262ProvidedState
   > = (selectorsSource: SelectorsSource<S>) => {
     return selectApiOfCurrentQuery(selectorsSource)?.provided ?? null;
   };

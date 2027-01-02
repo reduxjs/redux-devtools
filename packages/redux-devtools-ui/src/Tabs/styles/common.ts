@@ -1,5 +1,5 @@
-import styled from 'styled-components';
-import { Position } from '../Tabs';
+import styled from '@emotion/styled';
+import type { Position } from '../Tabs.js';
 
 interface StyleProps {
   position: Position;

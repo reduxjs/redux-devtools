@@ -1,5 +1,6 @@
-import { instrument, Options } from '@redux-devtools/instrument';
-import { Action, Reducer, StoreEnhancerStoreCreator } from 'redux';
+import type { Options } from '@redux-devtools/instrument';
+import { instrument } from '@redux-devtools/instrument';
+import type { Action, Reducer, StoreEnhancerStoreCreator } from 'redux';
 
 export default function configureStore<
   S,
@@ -7,8 +8,7 @@ export default function configureStore<
   MonitorState,
   MonitorAction extends Action<string>,
 >(
-  // eslint-disable-next-line @typescript-eslint/ban-types
-  next: StoreEnhancerStoreCreator<{}, unknown>,
+  next: StoreEnhancerStoreCreator,
   subscriber: Reducer<MonitorState, MonitorAction>,
   options: Options<S, A, MonitorState, MonitorAction>,
 ) {

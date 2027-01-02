@@ -1,5 +1,54 @@
 # Change Log
 
+## 4.0.2
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+- Updated dependencies [7a02f8d]
+  - @redux-devtools/core@5.0.1
+  - @redux-devtools/serialize@1.0.1
+
+## 4.0.1
+
+### Patch Changes
+
+- 925d15e: Serialize BigInt values as `"<digits>n"` strings and stop serialization failures from throwing out of `store.dispatch`. `@redux-devtools/utils` `stringify` applies the BigInt replacer in every path and exports `withBigIntReplacer`; `@redux-devtools/remote` uses it and relays an `ERROR` message to the monitor when a state or action cannot be serialized.
+
+## 4.0.0
+
+### Major Changes
+
+- 6481386: Convert remaining packages to ESM
+
+### Patch Changes
+
+- Updated dependencies [804d6bd]
+- Updated dependencies [6481386]
+  - @redux-devtools/core@5.0.0
+  - @redux-devtools/serialize@1.0.0
+
+## 3.1.1
+
+### Patch Changes
+
+- Updated dependencies [91f21b2]
+  - @redux-devtools/core@4.1.1
+
+## 3.1.0
+
+### Patch Changes
+
+- Updated dependencies [6830118]
+  - @redux-devtools/core@4.1.0
+
+## 3.0.0
+
+### Patch Changes
+
+- Updated dependencies [decc035]
+  - @redux-devtools/core@4.0.0
+
 ## 2.1.0
 
 ### Minor Changes

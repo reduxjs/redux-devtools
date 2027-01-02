@@ -1,12 +1,8 @@
-import React, { Component, MouseEventHandler } from 'react';
-import PropTypes from 'prop-types';
+import type { MouseEventHandler } from 'react';
+import React, { Component } from 'react';
 import classnames from 'classnames';
-import {
-  SHOW_ALL,
-  SHOW_MARKED,
-  SHOW_UNMARKED,
-  TodoFilter,
-} from '../constants/TodoFilters';
+import type { TodoFilter } from '../constants/TodoFilters';
+import { SHOW_ALL, SHOW_MARKED, SHOW_UNMARKED } from '../constants/TodoFilters';
 
 const FILTER_TITLES = {
   [SHOW_ALL]: 'All',
@@ -23,14 +19,6 @@ interface Props {
 }
 
 export default class Footer extends Component<Props> {
-  static propTypes = {
-    markedCount: PropTypes.number.isRequired,
-    unmarkedCount: PropTypes.number.isRequired,
-    filter: PropTypes.string.isRequired,
-    onClearMarked: PropTypes.func.isRequired,
-    onShow: PropTypes.func.isRequired,
-  };
-
   render() {
     return (
       <footer className="footer">

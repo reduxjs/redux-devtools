@@ -1,15 +1,11 @@
-import React, { Component, MouseEventHandler } from 'react';
-import PropTypes from 'prop-types';
+import type { MouseEventHandler } from 'react';
+import React, { Component } from 'react';
 import TodoItem from './TodoItem';
 import Footer from './Footer';
-import {
-  SHOW_ALL,
-  SHOW_MARKED,
-  SHOW_UNMARKED,
-  TodoFilter,
-} from '../constants/TodoFilters';
-import { Todo } from '../reducers/todos';
-import { TodoActions } from '../actions/TodoActions';
+import type { TodoFilter } from '../constants/TodoFilters';
+import { SHOW_ALL, SHOW_MARKED, SHOW_UNMARKED } from '../constants/TodoFilters';
+import type { Todo } from '../reducers/todos';
+import type { TodoActions } from '../actions/TodoActions';
 
 const TODO_FILTERS = {
   [SHOW_ALL]: () => true,
@@ -27,10 +23,6 @@ interface Props {
 }
 
 export default class MainSection extends Component<Props, State> {
-  static propTypes = {
-    todos: PropTypes.array.isRequired,
-    actions: PropTypes.object.isRequired,
-  };
   // Keep a counter that can be used to create an html `id` attribute.
   static mountCount = 0;
 
@@ -82,7 +74,6 @@ export default class MainSection extends Component<Props, State> {
             className="toggle-all"
             type="checkbox"
             checked={markedCount === todos.length}
-            // eslint-disable-next-line @typescript-eslint/unbound-method
             onChange={actions.markAll}
           />
           <label htmlFor={this.htmlFormInputId}>Mark all as complete</label>

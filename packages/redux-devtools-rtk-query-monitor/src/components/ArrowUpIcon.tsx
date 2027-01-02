@@ -1,15 +1,15 @@
-import React, { HTMLAttributes } from 'react';
+import type { HTMLAttributes } from 'react';
+import React from 'react';
 
 export type ArrowUpIconProps = Omit<
   HTMLAttributes<SVGElement>,
   'xmlns' | 'children' | 'viewBox'
 >;
 
-/* eslint-disable max-len */
 /**
  * @see https://icons.getbootstrap.com/icons/arrow-up/
  */
-export function ArrowUpIcon(props: ArrowUpIconProps): JSX.Element {
+export function ArrowUpIcon(props: ArrowUpIconProps): React.JSX.Element {
   return (
     <svg
       fill="currentColor"
@@ -24,4 +24,3 @@ export function ArrowUpIcon(props: ArrowUpIconProps): JSX.Element {
     </svg>
   );
 }
-/* eslint-enable max-len */

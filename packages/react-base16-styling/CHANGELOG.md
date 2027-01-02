@@ -1,5 +1,17 @@
 # Change Log
 
+## 0.10.1
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+
+## 0.10.0
+
+### Minor Changes
+
+- bbb1a40: Convert React packages to ESM
+
 ## 0.9.0
 
 - Adds ESM build (https://github.com/reduxjs/redux-devtools/pull/997).

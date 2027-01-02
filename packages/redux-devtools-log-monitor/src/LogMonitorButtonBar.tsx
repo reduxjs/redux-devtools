@@ -1,13 +1,13 @@
-import React, { CSSProperties, PureComponent } from 'react';
-import PropTypes from 'prop-types';
-import { ActionCreators, LiftedAction } from '@redux-devtools/core';
-import { Base16Theme } from 'redux-devtools-themes';
-import { Action, Dispatch } from 'redux';
-import LogMonitorButton from './LogMonitorButton';
-import { LogMonitorAction } from './actions';
-import { LogMonitorState } from './reducers';
+import type { CSSProperties } from 'react';
+import React, { PureComponent } from 'react';
+import type { LiftedAction } from '@redux-devtools/core';
+import { ActionCreators } from '@redux-devtools/core';
+import type { Base16Theme } from 'react-base16-styling';
+import type { Action, Dispatch } from 'redux';
+import LogMonitorButton from './LogMonitorButton.js';
+import type { LogMonitorAction } from './actions.js';
+import type { LogMonitorState } from './reducers.js';
 
-// eslint-disable-next-line @typescript-eslint/unbound-method
 const { reset, rollback, commit, sweep } = ActionCreators;
 
 const style: CSSProperties = {
@@ -31,11 +31,6 @@ export default class LogMonitorButtonBar<
   S,
   A extends Action<string>,
 > extends PureComponent<Props<S, A>> {
-  static propTypes = {
-    dispatch: PropTypes.func,
-    theme: PropTypes.object,
-  };
-
   handleRollback = () => {
     this.props.dispatch(rollback());
   };

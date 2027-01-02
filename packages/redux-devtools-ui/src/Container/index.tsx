@@ -1,9 +1,9 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { ThemeProvider } from 'styled-components';
-import { useTheme, ThemeData } from '../utils/theme';
-import { MainContainerWrapper, ContainerWrapper } from './styles';
-import { Theme } from '../themes/default';
+import { ThemeProvider } from '@emotion/react';
+import type { ThemeData } from '../utils/theme.js';
+import { useTheme } from '../utils/theme.js';
+import { MainContainerWrapper, ContainerWrapper } from './styles/index.js';
+import type { Theme } from '../themes/default.js';
 
 interface ContainerFromThemeDataProps {
   children?: React.ReactNode;
@@ -50,13 +50,6 @@ const Container: React.FunctionComponent<Props> = ({
       {children}
     </ContainerFromThemeData>
   );
-};
-
-Container.propTypes = {
-  children: PropTypes.node,
-  themeData: PropTypes.any,
-  theme: PropTypes.any,
-  className: PropTypes.string,
 };
 
 export default Container;

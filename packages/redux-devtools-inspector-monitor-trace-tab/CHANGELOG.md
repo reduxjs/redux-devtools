@@ -1,5 +1,78 @@
 # Change Log
 
+## 5.0.2
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+- Updated dependencies [7a02f8d]
+  - react-base16-styling@0.10.1
+
+## 5.0.1
+
+### Patch Changes
+
+- caea9e9: Clicking a stack frame outside the browser extension no longer throws `ReferenceError: chrome is not defined`; it opens the file URL in a new tab instead.
+- 86f6090: Fix the Trace tab crashing (and blanking the whole DevTools panel) after drilling into an action in the Action tab. The inspector now passes `currentActionId` to tab components, and the Trace tab looks up the lifted action by id instead of by object reference.
+- 6d5af2d: Resolve `sourceMappingURL` against the bundle URL with `new URL()` instead of string concatenation, so absolute and parent-relative map URLs load correctly. Percent-encoded inline source maps are now decoded instead of rejected, and a failed source-map fetch is reported instead of being parsed as JSON.
+
+## 5.0.0
+
+### Major Changes
+
+- 12849a4: Convert monitors to ESM
+
+### Patch Changes
+
+- Updated dependencies [12849a4]
+  - @redux-devtools/inspector-monitor@7.0.0
+
+## 4.1.1
+
+### Patch Changes
+
+- @redux-devtools/inspector-monitor@6.1.1
+
+## 4.1.0
+
+### Minor Changes
+
+- 6830118: Add React 19 to peer deps
+
+### Patch Changes
+
+- Updated dependencies [6830118]
+  - @redux-devtools/inspector-monitor@7.0.0
+
+## 4.0.1
+
+### Patch Changes
+
+- Updated dependencies [bbb1a40]
+  - react-base16-styling@0.10.0
+
+## 4.0.0
+
+### Major Changes
+
+- 5cfe3e5: Update min required React version to 16.8.4
+
+### Patch Changes
+
+- Updated dependencies [5cfe3e5]
+  - @redux-devtools/inspector-monitor@6.0.0
+
+## 3.0.0
+
+### Major Changes
+
+- 158ba2c: Replace jss with Emotion in inspector-monitor. `@emotion/react` is now a required peer dependency.
+
+### Patch Changes
+
+- Updated dependencies [158ba2c]
+  - @redux-devtools/inspector-monitor@5.0.0
+
 ## 2.1.0
 
 ### Minor Changes

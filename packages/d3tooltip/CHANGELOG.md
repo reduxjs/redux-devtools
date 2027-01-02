@@ -1,5 +1,17 @@
 # Change Log
 
+## 4.0.1
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+
+## 4.0.0
+
+### Major Changes
+
+- 191d419: Convert d3 packages to ESM
+
 ## 3.0.1
 
 ### Patch Changes
@@ -11,7 +23,6 @@
 ### Major Changes
 
 - b323f77d: Upgrade D3
-
   - Remove UMD build.
   - Upgrade d3 peer dependency from v3 to v7.
   - Remove `attr` configuration method.

@@ -1,9 +1,9 @@
 import jsan from 'jsan';
 import { immutableSerialize } from '@redux-devtools/serialize';
-import type { Config, SerializeWithImmutable } from '../index';
-import Immutable from 'immutable';
-import { LiftedState } from '@redux-devtools/instrument';
-import { Action } from 'redux';
+import type { Config, SerializeWithImmutable } from '../index.js';
+import type Immutable from 'immutable';
+import type { LiftedState } from '@redux-devtools/instrument';
+import type { Action } from 'redux';
 
 interface SerializeWithRequiredImmutable extends SerializeWithImmutable {
   readonly immutable: typeof Immutable;
@@ -22,7 +22,7 @@ interface SerializeWithRequiredReviver extends SerializeWithImmutable {
 function isSerializeWithReviver(
   serialize: boolean | SerializeWithImmutable,
 ): serialize is SerializeWithRequiredReviver {
-  return !!(serialize as SerializeWithImmutable).immutable;
+  return !!(serialize as SerializeWithImmutable).reviver;
 }
 
 interface ParsedSerializedLiftedState {
@@ -58,7 +58,7 @@ export default function importState<S, A extends Action<string>>(
     | LiftedState<S, A, unknown> = parse(state) as
     | ParsedSerializedLiftedState
     | LiftedState<S, A, unknown>;
-  let preloadedState =
+  const preloadedState =
     'payload' in parsedSerializedLiftedState &&
     parsedSerializedLiftedState.preloadedState
       ? (parse(parsedSerializedLiftedState.preloadedState) as S)

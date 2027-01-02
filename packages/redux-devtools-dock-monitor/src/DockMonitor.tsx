@@ -1,17 +1,16 @@
 import React, { cloneElement, Children, Component } from 'react';
-import PropTypes from 'prop-types';
 import { Dock } from 'react-dock';
-import { Action, Dispatch } from 'redux';
-import { LiftedState, Monitor } from '@redux-devtools/core';
-import { POSITIONS } from './constants';
+import type { Action, Dispatch } from 'redux';
+import type { LiftedState, Monitor } from '@redux-devtools/core';
+import type { DockMonitorAction } from './actions.js';
 import {
   toggleVisibility,
   changeMonitor,
   changePosition,
   changeSize,
-  DockMonitorAction,
-} from './actions';
-import reducer, { DockMonitorState } from './reducers';
+} from './actions.js';
+import type { DockMonitorState } from './reducers.js';
+import reducer from './reducers.js';
 import parseKey from 'parse-key';
 
 interface KeyObject {
@@ -46,8 +45,10 @@ interface DefaultProps {
   fluid: boolean;
 }
 
-export interface DockMonitorProps<S, A extends Action<string>>
-  extends LiftedState<S, A, DockMonitorState> {
+export interface DockMonitorProps<
+  S,
+  A extends Action<string>,
+> extends LiftedState<S, A, DockMonitorState> {
   defaultPosition: 'left' | 'top' | 'right' | 'bottom';
   defaultIsVisible: boolean;
   defaultSize: number;
@@ -68,24 +69,6 @@ class DockMonitor<S, A extends Action<string>> extends Component<
 > {
   static update = reducer;
 
-  static propTypes = {
-    defaultPosition: PropTypes.oneOf(POSITIONS),
-    defaultIsVisible: PropTypes.bool.isRequired,
-    defaultSize: PropTypes.number.isRequired,
-    toggleVisibilityKey: PropTypes.string.isRequired,
-    changePositionKey: PropTypes.string.isRequired,
-    changeMonitorKey: PropTypes.string,
-    fluid: PropTypes.bool,
-
-    dispatch: PropTypes.func,
-    monitorState: PropTypes.shape({
-      position: PropTypes.oneOf(POSITIONS).isRequired,
-      size: PropTypes.number.isRequired,
-      isVisible: PropTypes.bool.isRequired,
-      childMonitorState: PropTypes.any,
-    }),
-  };
-
   static defaultProps: DefaultProps = {
     defaultIsVisible: true,
     defaultPosition: 'right',
@@ -98,14 +81,12 @@ class DockMonitor<S, A extends Action<string>> extends Component<
 
     const childrenCount = Children.count(props.children);
     if (childrenCount === 0) {
-      // eslint-disable-next-line no-console
       console.error(
         '<DockMonitor> requires at least one monitor inside. ' +
           'Why don’t you try <LogMonitor>? You can get it at ' +
           'https://github.com/reduxjs/redux-devtools/tree/master/packages/redux-devtools-log-monitor.',
       );
     } else if (childrenCount > 1 && !props.changeMonitorKey) {
-      // eslint-disable-next-line no-console
       console.error(
         'You specified multiple monitors inside <DockMonitor> ' +
           'but did not provide `changeMonitorKey` prop to change them. ' +
@@ -212,17 +193,8 @@ class DockMonitor<S, A extends Action<string>> extends Component<
         onSizeChange={this.handleSizeChange}
         dimMode="none"
       >
-        {Children.map(
-          children as
-            | Monitor<S, A, LiftedState<S, A, unknown>, unknown, Action<string>>
-            | Monitor<
-                S,
-                A,
-                LiftedState<S, A, unknown>,
-                unknown,
-                Action<string>
-              >[],
-          (child, index) => this.renderChild(child, index, rest),
+        {Children.map(children, (child, index) =>
+          this.renderChild(child, index, rest),
         )}
       </Dock>
     );

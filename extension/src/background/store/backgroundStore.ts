@@ -1,12 +1,14 @@
-import { createStore, applyMiddleware, PreloadedState } from 'redux';
-import {
+import { createStore, applyMiddleware } from 'redux';
+import type {
   CustomAction,
   DispatchAction,
   LIFTED_ACTION,
   StoreActionWithoutLiftedAction,
 } from '@redux-devtools/app';
-import rootReducer, { BackgroundState } from './backgroundReducer';
-import api, { CONNECTED, DISCONNECTED } from './apiMiddleware';
+import type { BackgroundState } from './backgroundReducer.js';
+import rootReducer from './backgroundReducer.js';
+import type { CONNECTED, DISCONNECTED } from './apiMiddleware.js';
+import api from './apiMiddleware.js';
 
 interface LiftedActionActionBase {
   action?: DispatchAction | string | CustomAction;
@@ -60,7 +62,7 @@ export type BackgroundAction =
   | DisconnectedAction;
 
 export default function configureStore(
-  preloadedState?: PreloadedState<BackgroundState>,
+  preloadedState?: Partial<BackgroundState>,
 ) {
   return createStore(rootReducer, preloadedState, applyMiddleware(api));
   /*

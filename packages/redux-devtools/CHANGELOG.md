@@ -1,5 +1,42 @@
 # Change Log
 
+## 5.0.1
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+- Updated dependencies [7a02f8d]
+  - @redux-devtools/instrument@3.0.1
+
+## 5.0.0
+
+### Major Changes
+
+- 804d6bd: Convert @redux-devtools/core to ESM
+
+### Patch Changes
+
+- Updated dependencies [3f90241]
+  - @redux-devtools/instrument@3.0.0
+
+## 4.1.1
+
+### Patch Changes
+
+- 91f21b2: Fix compatibility of createDevTools with React 19 types
+
+## 4.1.0
+
+### Minor Changes
+
+- 6830118: Add React 19 to peer deps
+
+## 4.0.0
+
+### Major Changes
+
+- decc035: Remove support for legacy context. Minimum supported react-redux version is 7.0.0 and minimum support React version is 16.8.4.
+
 ## 3.14.0
 
 ### Minor Changes

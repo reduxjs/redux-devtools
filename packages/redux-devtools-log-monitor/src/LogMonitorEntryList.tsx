@@ -1,9 +1,8 @@
 import React, { PureComponent } from 'react';
-import PropTypes from 'prop-types';
-import { Action } from 'redux';
-import { PerformAction } from '@redux-devtools/core';
-import { Base16Theme } from 'redux-devtools-themes';
-import LogMonitorEntry from './LogMonitorEntry';
+import type { Action } from 'redux';
+import type { PerformAction } from '@redux-devtools/core';
+import type { Base16Theme } from 'react-base16-styling';
+import LogMonitorEntry from './LogMonitorEntry.js';
 
 interface Props<S, A extends Action<string>> {
   actionsById: { [actionId: number]: PerformAction<A> };
@@ -26,21 +25,6 @@ export default class LogMonitorEntryList<
   S,
   A extends Action<string>,
 > extends PureComponent<Props<S, A>> {
-  static propTypes = {
-    actionsById: PropTypes.object,
-    computedStates: PropTypes.array,
-    stagedActionIds: PropTypes.array,
-    skippedActionIds: PropTypes.array,
-    currentStateIndex: PropTypes.number,
-    consecutiveToggleStartId: PropTypes.number,
-
-    select: PropTypes.func.isRequired,
-    onActionClick: PropTypes.func.isRequired,
-    theme: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
-    expandActionRoot: PropTypes.bool,
-    expandStateRoot: PropTypes.bool,
-  };
-
   render() {
     const elements = [];
     const {
@@ -76,7 +60,7 @@ export default class LogMonitorEntryList<
           actionId={actionId}
           state={state}
           previousState={previousState}
-          collapsed={skippedActionIds.indexOf(actionId) > -1}
+          collapsed={skippedActionIds.includes(actionId)}
           inFuture={i > currentStateIndex}
           selected={consecutiveToggleStartId === i}
           error={error}

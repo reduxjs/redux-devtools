@@ -5,8 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, { Component, CSSProperties, ReactNode } from 'react';
-import { nicinabox as theme } from 'redux-devtools-themes';
+import type { CSSProperties, ReactNode } from 'react';
+import React, { Component } from 'react';
+import { base16Themes } from 'react-base16-styling';
+
+const theme = base16Themes.nicinabox;
 
 const _collapsibleStyle: CSSProperties = {
   color: theme.base06,

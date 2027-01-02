@@ -1,33 +1,37 @@
-import React, { PureComponent, createRef, ReactNode } from 'react';
-import type { AnyAction, Dispatch, Action } from '@reduxjs/toolkit';
+import type { ReactNode } from 'react';
+import React, { PureComponent, createRef } from 'react';
+import type { Dispatch, Action } from '@reduxjs/toolkit';
 import type { LiftedAction, LiftedState } from '@redux-devtools/core';
-import {
+import type {
   QueryFormValues,
   QueryPreviewTabs,
   RtkQueryMonitorState,
-  StyleUtils,
   SelectorsSource,
   RtkResourceInfo,
-} from '../types';
-import { createInspectorSelectors, computeSelectorSource } from '../selectors';
+} from '../types.js';
+import {
+  createInspectorSelectors,
+  computeSelectorSource,
+} from '../selectors.js';
 import {
   changeQueryFormValues,
   selectedPreviewTab,
   selectQueryKey,
-} from '../reducers';
-import { QueryList } from '../components/QueryList';
-import { QueryForm } from '../components/QueryForm';
-import { QueryPreview } from './QueryPreview';
+} from '../reducers.js';
+import { QueryList } from '../components/QueryList.js';
+import { QueryForm } from '../components/QueryForm.js';
+import { QueryPreview } from './QueryPreview.js';
 
 type ForwardedMonitorProps<S, A extends Action<string>> = Pick<
   LiftedState<S, A, RtkQueryMonitorState>,
   'monitorState' | 'currentStateIndex' | 'computedStates' | 'actionsById'
 >;
 
-export interface RtkQueryInspectorProps<S, A extends Action<string>>
-  extends ForwardedMonitorProps<S, A> {
+export interface RtkQueryInspectorProps<
+  S,
+  A extends Action<string>,
+> extends ForwardedMonitorProps<S, A> {
   dispatch: Dispatch<LiftedAction<S, A, RtkQueryMonitorState>>;
-  styleUtils: StyleUtils;
 }
 
 type RtkQueryInspectorState<S> = {
@@ -98,22 +102,37 @@ class RtkQueryInspector<S, A extends Action<string>> extends PureComponent<
   }
 
   handleQueryFormValuesChange = (values: Partial<QueryFormValues>): void => {
-    this.props.dispatch(changeQueryFormValues(values) as AnyAction);
+    this.props.dispatch(
+      changeQueryFormValues(values) as unknown as LiftedAction<
+        S,
+        A,
+        RtkQueryMonitorState
+      >,
+    );
   };
 
   handleSelectQuery = (queryInfo: RtkResourceInfo): void => {
-    this.props.dispatch(selectQueryKey(queryInfo) as AnyAction);
+    this.props.dispatch(
+      selectQueryKey(queryInfo) as unknown as LiftedAction<
+        S,
+        A,
+        RtkQueryMonitorState
+      >,
+    );
   };
 
   handleTabChange = (tab: QueryPreviewTabs): void => {
-    this.props.dispatch(selectedPreviewTab(tab) as AnyAction);
+    this.props.dispatch(
+      selectedPreviewTab(tab) as unknown as LiftedAction<
+        S,
+        A,
+        RtkQueryMonitorState
+      >,
+    );
   };
 
   render(): ReactNode {
     const { selectorsSource, isWideLayout } = this.state;
-    const {
-      styleUtils: { styling },
-    } = this.props;
     const allVisibleRtkResourceInfos =
       this.selectors.selectAllVisbileQueries(selectorsSource);
 
@@ -131,10 +150,58 @@ class RtkQueryInspector<S, A extends Action<string>> extends PureComponent<
       <div
         ref={this.inspectorRef}
         data-wide-layout={+this.state.isWideLayout}
-        {...styling('inspector')}
+        css={(theme) => ({
+          display: 'flex',
+          flexFlow: 'column nowrap',
+          overflow: 'hidden',
+          width: '100%',
+          height: '100%',
+          fontFamily: 'monaco, Consolas, "Lucida Console", monospace',
+          fontSize: '12px',
+          WebkitFontSmoothing: 'antialiased',
+          lineHeight: '1.5em',
+
+          backgroundColor: theme.BACKGROUND_COLOR,
+          color: theme.TEXT_COLOR,
+
+          '&[data-wide-layout="1"]': {
+            flexFlow: 'row nowrap',
+          },
+        })}
       >
         <div
-          {...styling('querySectionWrapper')}
+          css={(theme) => ({
+            display: 'flex',
+            flex: '0 0 auto',
+            height: '50%',
+            width: '100%',
+            borderColor: theme.TAB_BORDER_COLOR,
+
+            '&[data-wide-layout="0"]': {
+              borderBottomWidth: 1,
+              borderStyle: 'solid',
+            },
+
+            '&[data-wide-layout="1"]': {
+              height: '100%',
+              width: '44%',
+              borderRightWidth: 1,
+              borderStyle: 'solid',
+            },
+            flexFlow: 'column nowrap',
+            '& > form': {
+              flex: '0 0 auto',
+              borderBottomWidth: '1px',
+              borderBottomStyle: 'solid',
+              borderColor: theme.LIST_BORDER_COLOR,
+            },
+            '& > ul': {
+              flex: '1 1 auto',
+              overflowX: 'hidden',
+              overflowY: 'auto',
+              maxHeight: 'calc(100% - 70px)',
+            },
+          })}
           data-wide-layout={+this.state.isWideLayout}
         >
           <QueryForm
@@ -154,7 +221,6 @@ class RtkQueryInspector<S, A extends Action<string>> extends PureComponent<
           resInfo={currentResInfo}
           selectedTab={selectorsSource.monitorState.selectedPreviewTab}
           onTabChange={this.handleTabChange}
-          styling={styling}
           isWideLayout={isWideLayout}
           hasNoApis={hasNoApi}
         />

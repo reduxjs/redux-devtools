@@ -1,14 +1,13 @@
-import React, { FunctionComponent } from 'react';
-import PropTypes from 'prop-types';
-import JSONDiff from './JSONDiff';
-import { TabComponentProps } from '../ActionPreview';
-import { Action } from 'redux';
+import type { FunctionComponent } from 'react';
+import React from 'react';
+import JSONDiff from './JSONDiff.js';
+import type { TabComponentProps } from '../ActionPreview.js';
+import type { Action } from 'redux';
 
 const DiffTab: FunctionComponent<
   TabComponentProps<unknown, Action<string>>
 > = ({
   delta,
-  styling,
   base16Theme,
   invertTheme,
   labelRenderer,
@@ -18,7 +17,6 @@ const DiffTab: FunctionComponent<
   <JSONDiff
     {...{
       delta,
-      styling,
       base16Theme,
       invertTheme,
       labelRenderer,
@@ -27,15 +25,5 @@ const DiffTab: FunctionComponent<
     }}
   />
 );
-
-DiffTab.propTypes = {
-  delta: PropTypes.any,
-  styling: PropTypes.func.isRequired,
-  base16Theme: PropTypes.any.isRequired,
-  invertTheme: PropTypes.bool.isRequired,
-  labelRenderer: PropTypes.func.isRequired,
-  isWideLayout: PropTypes.bool.isRequired,
-  dataTypeKey: PropTypes.oneOfType([PropTypes.string, PropTypes.symbol]),
-};
 
 export default DiffTab;

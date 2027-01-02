@@ -1,10 +1,10 @@
-import React, { CSSProperties, MouseEventHandler, PureComponent } from 'react';
-import PropTypes from 'prop-types';
+import type { CSSProperties, MouseEventHandler } from 'react';
+import React, { PureComponent } from 'react';
 import { JSONTree } from 'react-json-tree';
 import type { ShouldExpandNodeInitially, StylingValue } from 'react-json-tree';
-import { Base16Theme } from 'redux-devtools-themes';
-import { Action } from 'redux';
-import LogMonitorEntryAction from './LogMonitorEntryAction';
+import type { Base16Theme } from 'react-base16-styling';
+import type { Action } from 'redux';
+import LogMonitorEntryAction from './LogMonitorEntryAction.js';
 
 const styles: { entry: CSSProperties; root: CSSProperties } = {
   entry: {
@@ -51,22 +51,6 @@ export default class LogMonitorEntry<
   S,
   A extends Action<string>,
 > extends PureComponent<Props<S, A>> {
-  static propTypes = {
-    state: PropTypes.object.isRequired,
-    action: PropTypes.object.isRequired,
-    actionId: PropTypes.number.isRequired,
-    select: PropTypes.func.isRequired,
-    inFuture: PropTypes.bool,
-    error: PropTypes.string,
-    onActionClick: PropTypes.func.isRequired,
-    onActionShiftClick: PropTypes.func.isRequired,
-    collapsed: PropTypes.bool,
-    selected: PropTypes.bool,
-    expandActionRoot: PropTypes.bool,
-    expandStateRoot: PropTypes.bool,
-    previousState: PropTypes.object,
-  };
-
   printState(state: S, error: string | undefined) {
     let errorText = error;
     if (!errorText) {
@@ -169,7 +153,7 @@ export default class LogMonitorEntry<
     return (
       <div
         style={{
-          opacity: selected ? 0.4 : inFuture ? 0.6 : 1, // eslint-disable-line no-nested-ternary
+          opacity: selected ? 0.4 : inFuture ? 0.6 : 1,
           textDecoration: collapsed ? 'line-through' : 'none',
           color: this.props.theme.base06,
         }}

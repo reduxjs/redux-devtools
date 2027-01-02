@@ -1,5 +1,65 @@
 # Change Log
 
+## 1.0.2
+
+### Patch Changes
+
+- 7a02f8d: Publish with npm trusted publishing, so releases now include provenance attestations.
+- Updated dependencies [7a02f8d]
+  - @redux-devtools/instrument@3.0.1
+  - @redux-devtools/utils@4.0.2
+
+## 1.0.1
+
+### Patch Changes
+
+- 925d15e: Serialize BigInt values as `"<digits>n"` strings and stop serialization failures from throwing out of `store.dispatch`. `@redux-devtools/utils` `stringify` applies the BigInt replacer in every path and exports `withBigIntReplacer`; `@redux-devtools/remote` uses it and relays an `ERROR` message to the monitor when a state or action cannot be serialized.
+- Updated dependencies [925d15e]
+  - @redux-devtools/utils@4.0.1
+
+## 1.0.0
+
+### Major Changes
+
+- 6481386: Convert remaining packages to ESM
+
+### Patch Changes
+
+- Updated dependencies [3f90241]
+- Updated dependencies [6481386]
+  - @redux-devtools/instrument@3.0.0
+  - @redux-devtools/utils@4.0.0
+
+## 0.9.5
+
+### Patch Changes
+
+- @redux-devtools/utils@3.1.1
+
+## 0.9.4
+
+### Patch Changes
+
+- @redux-devtools/utils@4.0.0
+
+## 0.9.3
+
+### Patch Changes
+
+- f387854: Revert "Add polyfill for Symbol.asyncIterator (#1642)"
+
+## 0.9.2
+
+### Patch Changes
+
+- 138f4f3: Fix Hermes support by adding polyfill for Symbol.asyncIterator
+
+## 0.9.1
+
+### Patch Changes
+
+- @redux-devtools/utils@3.0.0
+
 ## 0.9.0
 
 ### Minor Changes
